@@ -3,6 +3,8 @@
 A multi-agent pipeline on LangGraph: a planner splits the task, workers run in parallel, a judge grades every
 piece, and only what failed goes back for another attempt.
 
+![Figure 1. Timeline of one scripted run: three workers in parallel, one draft rejected, one worker timed out, both recovered on the second attempt](media/timeline.png)
+
 ```mermaid
 flowchart LR
   T[task] --> P[planner]

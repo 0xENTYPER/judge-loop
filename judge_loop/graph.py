@@ -143,7 +143,7 @@ def build_graph(models: Models):
         except Exception as e:                       # a failed worker must not take the other workers down with it
             draft, outcome = {"attempt": attempt, "error": f"{type(e).__name__}: {e}"}, "error"
         event = {"node": "worker", "subtask": sub["id"], "attempt": attempt, "outcome": outcome,
-                 "seconds": round(time.perf_counter() - started, 3)}
+                 "started": round(started, 3), "seconds": round(time.perf_counter() - started, 3)}
         return {"drafts": {sub["id"]: draft}, "events": [event]}
 
     def judge(state: State) -> dict:
@@ -163,7 +163,8 @@ def build_graph(models: Models):
                 v = {"passed": out.get("passed") is True, "score": score, "feedback": str(out.get("feedback", "")).strip()}
             verdicts[sub["id"]] = {"attempt": draft["attempt"], **v}
             events.append({"node": "judge", "subtask": sub["id"], "attempt": draft["attempt"],
-                           "outcome": "pass" if v["passed"] else "fail", "score": v["score"]})
+                           "outcome": "pass" if v["passed"] else "fail", "score": v["score"],
+                           "started": round(time.perf_counter(), 3)})
         return {"verdicts": verdicts, "events": events}
 
     def route(state: State) -> list[Send] | str:
