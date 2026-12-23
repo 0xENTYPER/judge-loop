@@ -1,0 +1,19 @@
+[project]
+name = "judge-loop"
+version = "0.1.0"
+description = "A multi-agent pipeline on LangGraph: a planner, parallel workers, a judge, and retries for what failed"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ENTYPER" }]
+dependencies = ["langgraph>=1.0", "anthropic>=0.40"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["judge_loop*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
